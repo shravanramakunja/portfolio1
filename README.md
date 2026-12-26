@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio built with **React**, **Vite**, and **Tailwind CSS** — inspired by [ramx.in](https://ramx.in/).
+Personal portfolio built with **React**, **Vite**, and **Tailwind CSS** 
 
 ## Live
 
