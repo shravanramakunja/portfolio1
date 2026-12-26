@@ -20,13 +20,13 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="mt-10">
+    <section id="experience">
       <div>
-        <p className="text-sm text-[#909092]">experience</p>
-        <h2 className="text-xl font-bold mt-1">cool places i've been</h2>
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">experience</p>
+        <h2 className="mt-1.5 text-2xl font-bold tracking-tighter sm:text-3xl">cool places i've been</h2>
       </div>
 
-      <div className="mt-6 flex flex-col gap-8">
+      <div className="mt-5 flex flex-col gap-8">
         {experiences.map((exp, index) => (
           <div key={index} className="group flex flex-col gap-4">
             {/* Company Header */}
@@ -48,7 +48,7 @@ const Experience = () => {
                       <FiExternalLink size={13} className="transition-transform duration-300 group-hover/exlink:rotate-12 group-hover/exlink:scale-110" />
                     </a>
                   </div>
-                  <p className="text-muted-foreground">{exp.role}</p>
+                  <p className="text-foreground/65">{exp.role}</p>
                 </div>
               </div>
               <div className="flex flex-col text-[#909092] md:text-right">
@@ -57,12 +57,12 @@ const Experience = () => {
             </div>
 
             {/* Description */}
-            <div className="flex flex-col text-[#909092]">
+            <div className="flex flex-col text-foreground/80">
               <a
                 href={exp.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#909092] no-underline hover:text-foreground transition-colors"
+                className="text-foreground/80 no-underline hover:text-foreground transition-colors"
               >
                 <span className="text-foreground">•</span> {exp.description}
               </a>

@@ -82,9 +82,6 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Hanken Grotesk', sans-serif;
-    max-width: 768px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem;
     line-height: 1.6;
   }
 
@@ -99,6 +96,120 @@
 
 .text-secondary {
   color: #909092;
+}
+
+.font-display {
+  font-family: 'Asap', 'Hanken Grotesk', sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+.shadow-ax {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 10px 24px -8px rgba(0, 0, 0, 0.35);
+}
+
+.dark .shadow-ax {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 28px -10px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes dashXRight {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+@keyframes dashYDown {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+@media (min-width: 768px) {
+  .dash-x {
+    animation: dashXRight 3s linear infinite;
+  }
+  .dash-y {
+    animation: dashYDown 3s linear infinite;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Theme switch: circular reveal from the toggle button */
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: themeReveal 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes themeReveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease !important;
+}
+
+@keyframes themeIconIn {
+  0% {
+    transform: rotate(-90deg) scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.theme-icon-in {
+  animation: themeIconIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slide {
+  will-change: opacity, transform;
+}
+
+.theme-switching .hero-slide {
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Fade-in blur animation */

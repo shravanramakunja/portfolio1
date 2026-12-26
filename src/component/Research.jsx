@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiExternalLink, FiImage } from 'react-icons/fi';
+import { AnimatePresence, motion as Motion } from 'framer-motion';
+import {
+  FiExternalLink,
+  FiFileText,
+  FiImage,
+} from 'react-icons/fi';
+import SectionHeading from './SectionHeading';
 
 const publications = [
   {
     id: 1,
-    type: 'paper',
     title: 'Visual Debugging of Graph Algorithms through Behavioral and Semantic Analysis',
     venue: '2nd International Conference on Distributed Systems, Computer Networks and Cybersecurity (ICDSNC 2026)',
     organizer: 'Sri Krishna Institute of Technology, Bengaluru',
@@ -16,93 +20,89 @@ const publications = [
   },
 ];
 
-const PublicationCard = ({ publication }) => {
-  const [showMobileImage, setShowMobileImage] = useState(false);
+const Research = () => {
+  const [showImage, setShowImage] = useState(false);
 
   return (
-    <div className="relative rounded-xl border border-border bg-card p-6 cursor-default">
-      <div className="relative z-10">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-2xl">📄</span>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-base font-bold">{publication.title}</h3>
-            {publication.link && (
+    <section id="research" className="space-y-6">
+      <SectionHeading
+        label="Research"
+        title="Publications"
+        subtitle="Peer-reviewed work and papers."
+      />
+
+      <div className="flex w-full max-w-3xl flex-col gap-4">
+        {publications.map((publication) => (
+          <article
+            key={publication.id}
+            className="rounded-xl border border-border p-5 transition-all duration-200 hover:ring-2 hover:ring-muted"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-start gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/40">
+                  <FiFileText size={16} />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-semibold leading-snug sm:text-base">
+                      {publication.title}
+                    </h3>
+                    <span className="inline-flex h-5 items-center rounded-md border border-border px-2.5 text-[10px] font-semibold">
+                      Paper
+                    </span>
+                  </div>
+                  <p className="text-xs tabular-nums text-muted-foreground">
+                    {publication.date}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-foreground/80">
+              <span className="font-medium text-foreground">{publication.venue}</span>
+              <span className="text-foreground/65"> — {publication.organizer}</span>
+            </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
               <a
                 href={publication.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="View publication on IEEE Xplore"
-                className="inline-flex items-center justify-center rounded-md border border-border bg-card size-7 text-muted-foreground no-underline transition-all hover:bg-accent hover:border-accent hover:text-foreground group/exlink"
+                className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground no-underline transition-opacity hover:opacity-90"
               >
-                <FiExternalLink size={13} className="transition-transform duration-300 group-hover/exlink:rotate-12 group-hover/exlink:scale-110" />
+                <FiExternalLink size={13} />
+                View on IEEE Xplore
               </a>
-            )}
-          </div>
-        </div>
+              <button
+                type="button"
+                onClick={() => setShowImage((value) => !value)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                <FiImage size={13} />
+                {showImage ? 'Hide certificate' : 'View certificate'}
+              </button>
+            </div>
 
-        <p className="text-xs text-[#909092] mb-3">{publication.date}</p>
-
-        <p className="text-muted-foreground text-sm leading-relaxed max-w-xl">
-          <span className="text-foreground font-semibold">{publication.venue}</span>
-          <span className="text-muted-foreground"> — organized by {publication.organizer}</span>
-        </p>
-
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          {publication.link && (
-            <a
-              href={publication.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-inner-shadow inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground no-underline transition-all duration-300 hover:gap-2.5 group/exlink"
-            >
-              <FiExternalLink size={13} className="transition-transform duration-300 group-hover/exlink:rotate-12 group-hover/exlink:scale-110" />
-              View paper on IEEE Xplore
-            </a>
-          )}
-          <button
-            onClick={() => setShowMobileImage((prev) => !prev)}
-            className="sm:hidden inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:bg-accent hover:border-accent hover:text-foreground cursor-pointer"
-          >
-            <FiImage size={13} />
-            {showMobileImage ? 'Hide Certificate' : 'View Certificate'}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile inline certificate */}
-      <AnimatePresence>
-        {showMobileImage && (
-          <motion.div
-            className="sm:hidden mt-4 rounded-lg overflow-hidden border border-border/50"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-          >
-            <img
-              src={publication.image}
-              alt={publication.imageAlt}
-              className="w-full h-auto object-cover"
-              draggable={false}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
-const Research = () => {
-  return (
-    <section id="research" className="mt-10">
-      <div>
-        <p className="text-sm text-[#909092]">research</p>
-        <h2 className="text-xl font-bold mt-1">research &amp; publications</h2>
-      </div>
-
-      <div className="mt-6 flex flex-col gap-4">
-        {publications.map((publication) => (
-          <PublicationCard key={publication.id} publication={publication} />
+            <AnimatePresence>
+              {showImage && (
+                <Motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <img
+                    src={publication.image}
+                    alt={publication.imageAlt}
+                    loading="lazy"
+                    draggable={false}
+                    className="mt-4 max-h-64 w-auto rounded-lg border border-border object-contain"
+                  />
+                </Motion.div>
+              )}
+            </AnimatePresence>
+          </article>
         ))}
       </div>
     </section>
