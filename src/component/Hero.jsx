@@ -9,7 +9,6 @@ import {
   FiMail,
 } from 'react-icons/fi';
 import { SiX } from 'react-icons/si';
-import NowPlaying from './NowPlaying';
 
 const roles = ['Engineer', 'Polymath', 'Building with Scripts'];
 
@@ -157,11 +156,6 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
         </button>
       </div>
 
-      {/* Spotify — unchanged */}
-      <div>
-        <NowPlaying />
-      </div>
-
       {/* CTA buttons */}
       <div className="flex flex-wrap gap-2">
         <a href="mailto:shravanramakunja@gmail.com" className={ctaClass}>
@@ -181,16 +175,6 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
           <strong className="font-semibold text-zinc-950 dark:text-white">socials</strong>
         </p>
         <div className="flex flex-wrap gap-2">
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Resume"
-            className={socialClass}
-          >
-            <FiFileText size={14} />
-            Resume
-          </a>
           <a
             href="https://github.com/shravanramakunja"
             target="_blank"

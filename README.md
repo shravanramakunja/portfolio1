@@ -13,7 +13,6 @@ Personal portfolio built with **React**, **Vite**, and **Tailwind CSS**
 - **Tailwind CSS 4**
 - **GSAP** & **Framer Motion** — animations
 - **OGL** & **Three.js** — 3D graphics
-- **Last.fm API** — currently playing / recently played
 
 ## Development
 
