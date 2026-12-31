@@ -84,23 +84,23 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
       <div className="relative flex h-36 w-full items-center justify-center overflow-hidden bg-background sm:h-48 lg:h-56">
         <img
           aria-hidden="true"
-          src="/light.gif"
-          className={`hero-slide pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-xl ${
+          src="/thorfin_smile.gif"
+          className={`hero-slide pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover ${
             theme === 'light' ? 'opacity-60' : 'opacity-0'
           }`}
           style={bannerMask}
         />
         <img
           aria-hidden="true"
-          src="/dark.gif"
-          className={`hero-slide pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-xl ${
+          src="/eren_smile.gif"
+          className={`hero-slide pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover ${
             theme === 'dark' ? 'opacity-60' : 'opacity-0'
           }`}
           style={bannerMask}
         />
 
         <img
-          src="/light.gif"
+          src="/thorfin_smile.gif"
           alt="Hero Light"
           aria-hidden={theme !== 'light'}
           className={`hero-slide pointer-events-none absolute left-1/2 top-1/2 z-10 h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain ${
@@ -109,7 +109,7 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
           style={gifMask}
         />
         <img
-          src="/dark.gif"
+          src="/eren_smile.gif"
           alt="Hero Dark"
           aria-hidden={theme !== 'dark'}
           className={`hero-slide pointer-events-none absolute left-1/2 top-1/2 z-10 h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain ${
