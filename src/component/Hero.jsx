@@ -23,11 +23,16 @@ const bannerMask = {
 
 const gifMask = {
   WebkitMaskImage:
-    'linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent), linear-gradient(to right, transparent, black 16%, black 84%, transparent)',
+    'linear-gradient(to bottom, transparent, black 10px, black 68%, transparent), linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
   WebkitMaskComposite: 'destination-in',
   maskImage:
-    'linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent), linear-gradient(to right, transparent, black 16%, black 84%, transparent)',
+    'linear-gradient(to bottom, transparent, black 10px, black 68%, transparent), linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
   maskComposite: 'intersect',
+};
+
+const bgMask = {
+  WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 72%, transparent 100%)',
+  maskImage: 'linear-gradient(to bottom, black 0%, black 72%, transparent 100%)',
 };
 
 function FlipWords({ words }) {
@@ -86,24 +91,24 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
           aria-hidden="true"
           src="/thorfin_smile.gif"
           className={`hero-slide pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover ${
-            theme === 'light' ? 'opacity-60' : 'opacity-0'
+            theme === 'light' ? 'opacity-100' : 'opacity-0'
           }`}
-          style={bannerMask}
+          style={bgMask}
         />
         <img
           aria-hidden="true"
           src="/eren_smile.gif"
           className={`hero-slide pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover ${
-            theme === 'dark' ? 'opacity-60' : 'opacity-0'
+            theme === 'dark' ? 'opacity-100' : 'opacity-0'
           }`}
-          style={bannerMask}
+          style={bgMask}
         />
 
         <img
           src="/thorfin_smile.gif"
           alt="Hero Light"
           aria-hidden={theme !== 'light'}
-          className={`hero-slide pointer-events-none absolute left-1/2 top-1/2 z-10 h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain ${
+          className={`hero-slide pointer-events-none absolute left-1/2 top-1/2 z-10 h-[118%] w-auto max-w-none -translate-x-1/2 -translate-y-[56%] object-contain ${
             theme === 'light' ? 'opacity-100' : 'opacity-0'
           }`}
           style={gifMask}
@@ -112,7 +117,7 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
           src="/eren_smile.gif"
           alt="Hero Dark"
           aria-hidden={theme !== 'dark'}
-          className={`hero-slide pointer-events-none absolute left-1/2 top-1/2 z-10 h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain ${
+          className={`hero-slide pointer-events-none absolute left-1/2 top-1/2 z-10 h-[118%] w-auto max-w-none -translate-x-1/2 -translate-y-[56%] object-contain ${
             theme === 'dark' ? 'opacity-100' : 'opacity-0'
           }`}
           style={gifMask}
