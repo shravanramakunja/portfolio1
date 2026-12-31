@@ -32,16 +32,11 @@ const lightGifMask = {
 
 const darkGifMask = {
   WebkitMaskImage:
-    'linear-gradient(to bottom, transparent, black 10px, black 58%, transparent), linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
+    'linear-gradient(to bottom, transparent, black 10px, black 86%, transparent), linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
   WebkitMaskComposite: 'destination-in',
   maskImage:
-    'linear-gradient(to bottom, transparent, black 10px, black 58%, transparent), linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
+    'linear-gradient(to bottom, transparent, black 10px, black 86%, transparent), linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
   maskComposite: 'intersect',
-};
-
-const darkBgMask = {
-  WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 62%, transparent 100%)',
-  maskImage: 'linear-gradient(to bottom, black 0%, black 62%, transparent 100%)',
 };
 
 function FlipWords({ words }) {
@@ -107,10 +102,9 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
         <img
           aria-hidden="true"
           src="/eren_smile.gif"
-          className={`hero-slide pointer-events-none absolute inset-x-0 top-0 h-[150%] w-full object-cover object-top ${
+          className={`hero-slide pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-top ${
             theme === 'dark' ? 'opacity-100' : 'opacity-0'
           }`}
-          style={darkBgMask}
         />
 
         <img
@@ -126,15 +120,23 @@ const Hero = ({ theme = 'dark', onToggleTheme }) => {
           src="/eren_smile.gif"
           alt="Hero Dark"
           aria-hidden={theme !== 'dark'}
-          className={`hero-slide pointer-events-none absolute left-1/2 top-0 z-10 h-[155%] w-auto max-w-none -translate-x-1/2 object-contain object-top ${
+          className={`hero-slide pointer-events-none absolute left-1/2 top-1/2 z-10 h-full w-auto max-w-full -translate-x-1/2 -translate-y-1/2 object-contain ${
             theme === 'dark' ? 'opacity-100' : 'opacity-0'
           }`}
           style={darkGifMask}
         />
         <div
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-background via-background/95 to-transparent ${
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-background via-background/85 to-transparent ${
             theme === 'dark' ? 'opacity-100' : 'opacity-0'
           }`}
+        />
+        <div
+          className={`pointer-events-none absolute bottom-0 right-0 z-30 h-20 w-20 ${
+            theme === 'dark' ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{
+            background: 'radial-gradient(circle at 100% 100%, var(--background) 55%, transparent 76%)',
+          }}
         />
       </div>
 
